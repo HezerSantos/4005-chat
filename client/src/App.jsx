@@ -7,11 +7,11 @@ import ChatContainer from './components/chatContainer'
 
 
 function App() {
-    const [ messageList, setMessageList ] = useState(null)
-    const [ currentUser, setCurrentUser ] = useState(null)
-    const [ connectedClients, setConnectedClients ] = useState(null)
+    const [ messageList, setMessageList ] = useState(null) //This is for if there are already messages
+    const [ currentUser, setCurrentUser ] = useState(null) //This is to track the current user
+    const [ connectedClients, setConnectedClients ] = useState(null) //This is for if there are already clients
     const [ isLoading, setIsLoading ] = useState(true)
-    const [ start, setStart ] = useState(false)
+    const [ start, setStart ] = useState(false) //Lil boolean flag to trigger modal
 
     const fetchData = async() => {
         try{
@@ -28,13 +28,15 @@ function App() {
 
     return(
         <>
+            {/* Little modal to enter chat app and to notify on disconnect */}
             {!start && (
                 <div className='start-message'>
                     <h1>Click to Join!</h1>
-                    <button onClick={() => {fetchData(); setStart(true)}}>Join</button>
+                    <button onClick={async() => {await fetchData(); setStart(true)}}>Join</button>
                 </div>
             )}
 
+            {/* Actual chat app */}
             {!isLoading && (
                 <main>
                     <SideBar connectedClients={connectedClients} />

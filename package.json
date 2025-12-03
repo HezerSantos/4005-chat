@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "npm run dev --prefix ./client & npm run start --prefix ./server"
+    "start": "npm run dev --prefix ./client & npm run start --prefix ./server",
+    "setup": "npm install --prefix ./server && npm install --prefix ./client"
   },
   "keywords": [],
   "author": "",

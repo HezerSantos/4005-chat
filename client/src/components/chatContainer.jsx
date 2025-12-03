@@ -3,6 +3,7 @@ import Message, { JoinMessage, LeaveMessage } from "./message"
 import { useState } from "react"
 import { useRef } from "react"
 
+//Function to send message
 const sendMessage = (currentUser, socket, value, setValue) => {
     socket.send(JSON.stringify({
         type: "CLIENT_MESSAGE",
@@ -12,6 +13,7 @@ const sendMessage = (currentUser, socket, value, setValue) => {
     setValue("")
 }
 
+//Function to leave chat and update UI
 const leaveChat = (socket, setMessageList, setConnectedClients, setIsLoading, setStart) => {
     socket.close(); 
     alert("You Left"); 
@@ -25,7 +27,7 @@ const ChatContainer = ({currentUser, messageList, setMessageList, setConnectedCl
     const [ socket, setSocket ] = useState(null)
     const [ value, setValue ] = useState("")
 
-    const chatContainerRef = useRef(null)
+    const chatContainerRef = useRef(null) //This is for the scroll to bottom
     useEffect(() => {
         const ws = new WebSocket("ws://localhost:8080")
 
@@ -43,23 +45,23 @@ const ChatContainer = ({currentUser, messageList, setMessageList, setConnectedCl
             const res = JSON.parse(e.data)
             switch (res.type) {
                 case "CLIENT_JOIN":
-                    setConnectedClients(res.connectedClients)
-                    setMessageList(res.messageList)
-                    return
-                case "CLIENT_MESSAGE":
-                    setMessageList(res.messageList)
-                    return
                 case "CLIENT_LEAVE":
                     setConnectedClients(res.connectedClients)
                     setMessageList(res.messageList)
-                    return
+                    break
+                case "CLIENT_MESSAGE":
+                    setMessageList(res.messageList)
+                    break
             }
         }
+
+        //Clean up function
         return () => {
             ws.close()
         }
     }, [])
 
+    //Use effect to scroll to bottom when a new message comes in
     useEffect(() => {
         if (chatContainerRef.current) {
             chatContainerRef.current.scrollTo({
@@ -68,6 +70,7 @@ const ChatContainer = ({currentUser, messageList, setMessageList, setConnectedCl
             });
         }
     }, [messageList]);
+
     return(
         <>
             <section className="chat-container">
@@ -93,7 +96,7 @@ const ChatContainer = ({currentUser, messageList, setMessageList, setConnectedCl
                     )}
                 </div>
                 <div className="input-container">
-                    <input type="text" value={value} onChange={(e) => setValue(e.target.value)}/>
+                    <input type="text" value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => e.key === "Enter"? sendMessage(currentUser, socket, value, setValue) : null}/>
                     <button onClick={() => sendMessage(currentUser, socket, value, setValue)}>Send</button>
                 </div>
             </section>

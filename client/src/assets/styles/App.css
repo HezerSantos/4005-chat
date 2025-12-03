@@ -43,6 +43,7 @@ aside {
     display: grid;
     grid-template-rows: minmax(2rem, .15fr) 1fr 3rem;
     row-gap: 1rem;
+    height: calc(100svh - 10rem);
 }
 
 .message-header{
@@ -62,9 +63,7 @@ aside {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    max-height: 40rem;
     overflow: auto;
-
     scrollbar-width: thin;
 }
 
