@@ -6,10 +6,10 @@ const SideBar = ({connectedClients}) => {
         <>
             <aside>
                 <h1>Connected Clients</h1>
-                {[...connectedClients].map( (id, { firstName, lastName, picture }) => {
+                {connectedClients.map( ({ clientId, firstName, lastName, picture }) => {
                     return (
                         <ConnectedClientProfile 
-                            key={id}
+                            key={clientId}
                             firstName={firstName}
                             lastName={lastName}
                             imageUrl={picture}

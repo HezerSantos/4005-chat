@@ -4,7 +4,7 @@ const Message = ({user, date, text, className}) => {
             <div className={`message ${className}`}>
                 <p>{user} {date}</p>
                 <div>
-                    {text}
+                    <p>{text}</p>
                 </div>
             </div>
         </>
